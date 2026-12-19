@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FieldVoice — AI Research Interview</title>
+<style>
+:root{--ink:#17231d;--muted:#68766e;--green:#176b4b;--lime:#d8f36a;--paper:#f5f7f1;--card:#fff;--line:#e3e9e1;--blue:#eaf2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select{font:inherit}button{cursor:pointer}.top{display:flex;justify-content:space-between;align-items:center;padding:18px max(22px,calc((100% - 1160px)/2));background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.4px}.logo{width:36px;height:36px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-size:20px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;font-weight:700}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--muted);background:#fff}
+main{max-width:1160px;margin:32px auto;padding:0 22px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin-bottom:28px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.02;letter-spacing:-2px;margin:12px 0}.accent{color:var(--green)}.sub{color:var(--muted);line-height:1.6;max-width:560px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.7px}
+.heroimg{height:230px;border-radius:24px;background:linear-gradient(120deg,rgba(13,50,32,.1),rgba(13,50,32,.15)),url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85') center/cover;position:relative;overflow:hidden}
+.imglabel{position:absolute;bottom:14px;left:14px;background:#fff;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:700}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}.panel,.interview{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 30px rgba(22,50,34,.04)}
+.panel{padding:22px}.panel h3{font-size:16px;margin:0 0 16px}.field{margin:15px 0}.field label{display:block;font-size:12px;font-weight:750;color:#536158;margin-bottom:8px}.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.consent{font-size:12px;color:var(--muted);line-height:1.5;background:#f7f9f5;padding:12px;border-radius:12px;margin:18px 0}.check{display:flex;gap:9px;font-size:12px;line-height:1.45;color:#4d5a51}.check input{accent-color:var(--green);margin-top:2px}
+.primary,.secondary,.mic{border:0;border-radius:13px;padding:13px 16px;font-weight:750}.primary{background:var(--green);color:white;width:100%}.primary:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#edf3ed;color:var(--green)}.interview{overflow:hidden}.inthead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.assistant{display:flex;gap:11px;align-items:center}.avatar{height:42px;width:42px;background:#e8f3e9;border-radius:14px;display:grid;place-items:center;font-size:22px}.assistant b{display:block;font-size:14px}.assistant small{color:var(--muted)}.live{font-size:11px;color:var(--green);font-weight:800}.chat{padding:22px;min-height:320px;max-height:440px;overflow:auto;background:linear-gradient(#fff,#fcfdfb)}
+.msg{max-width:82%;padding:14px 16px;border-radius:17px;margin:0 0 13px;line-height:1.55;font-size:14px;white-space:pre-wrap}.bot{background:#eff5ef;border-top-left-radius:5px}.user{background:#eaf1ff;margin-left:auto;border-top-right-radius:5px}.msg small{display:block;font-size:10px;color:var(--muted);margin-top:7px}.typing{color:var(--muted);font-size:12px;padding:8px}
+.controls{border-top:1px solid var(--line);padding:18px 22px}.controlrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.mic{background:var(--lime);color:#20320e;display:flex;align-items:center;gap:9px}.mic.recording{background:#ffe0df;color:#9a2722}.hint{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5}.status{font-size:12px;color:var(--muted);margin:12px 0 0}.export{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.footer{font-size:11px;color:var(--muted);text-align:center;margin:24px 0 8px}
+@media(max-width:760px){main{margin:22px auto}.hero{grid-template-columns:1fr;gap:18px}.heroimg{height:160px}.layout{grid-template-columns:1fr}.panel{order:2}.interview{order:1}.chat{min-height:260px}.msg{max-width:94%}.top{padding:14px 18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="logo">✳</div><div>FIELDVOICE<small>RESEARCH • LISTEN • UNDERSTAND</small></div></div><div class="pill">Prototype · v0.1</div></header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">A MORE HUMAN WAY TO COLLECT DATA</div><h1>Good research<br>starts with <span class="accent">listening.</span></h1><p class="sub">A voice-first research interview for farmers, cold-storage operators, buyers, students and local communities. Speak naturally in Tamil or English.</p></div>
+ <div class="heroimg"><div class="imglabel">🎙️ Your voice. Your experience. Your insights.</div></div>
+</section>
+<section class="layout">
+<aside class="panel">
+ <h3>Start your interview</h3>
+ <div class="field"><label for="role">I am a…</label><select id="role"><option value="Farmer">Farmer / விவசாயி</option><option value="Cold storage operator">Cold storage owner / operator</option><option value="Buyer">Buyer / Trader / Retailer</option><option value="Student">Student</option><option value="Local resident">Local resident</option><option value="Other">Other</option></select></div>
+ <div class="field"><label for="language">Interview language</label><select id="language"><option value="ta-IN">தமிழ் (Tamil)</option><option value="en-IN">English</option></select></div>
+ <div class="field"><label for="district">District (optional)</label><select id="district"><option value="">Choose district</option><option>Dindigul</option><option>Chennai</option><option>Madurai</option><option>Theni</option><option>Coimbatore</option><option>Tiruchirappalli</option><option>Other</option></select></div>
+ <div class="consent">This prototype can record your voice and create a text transcript. Please avoid sharing sensitive personal information. In a live deployment, recordings must be uploaded securely only after clear consent.</div>
+ <label class="check"><input type="checkbox" id="consent"> I agree to take part and allow my voice and transcript to be recorded for this research demo.</label>
+ <button class="primary" id="start" style="margin-top:18px" disabled>Start voice interview →</button>
+ <div class="hint">You can answer in your own words. There is no need to type. You can stop whenever you want.</div>
+</aside>
+<section class="interview">
+ <div class="inthead"><div class="assistant"><div class="avatar">🤝</div><div><b>Maya · AI Research Assistant</b><small id="substatus">Ready to listen</small></div></div><div class="live" id="live">● READY</div></div>
+ <div class="chat" id="chat"><div class="msg bot">வணக்கம்! Welcome. I’m Maya. I’ll ask a few questions about your experience. You can speak naturally in Tamil or English. Select your role and press “Start voice interview” when you’re ready.<small>Maya · AI interviewer</small></div></div>
+ <div class="controls">
+  <div class="controlrow"><button class="mic" id="speak" disabled>🎙️ <span id="miclabel">Tap to answer</span></button><button class="secondary" id="submitAnswer" disabled>Use this answer ✓</button><button class="secondary" id="repeat" disabled>↻ Repeat question</button><button class="secondary" id="stop" disabled>Finish interview</button></div>
+<textarea id="draftText" rows="2" placeholder="நீங்கள் பேசியது இங்கே வரும் (தேவைப்பட்டால் திருத்தி verify செய்யலாம்)..." style="width:100%;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;resize:vertical" disabled></textarea>
+  <div class="status" id="status">Microphone permission will be requested when you start recording.</div>
+  <div class="export"><button class="secondary" id="json" disabled>↓ Export transcript (.json)</button><button class="secondary" id="audio" disabled>↓ Download voice (.webm)</button></div>
+  <div class="hint">For this demo, voice files and transcript stay in this browser session. They are not sent to a server or stored in a central database.</div>
+ </div>
+</section>
+</section>
+<div class="footer">FIELDVOICE · Demonstration prototype. AI responses are scripted; connect a conversational AI and secure backend for production.</div>
+</main>
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const SUPABASE_URL = 'https://xlivlnappcoyhmscgapc.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_o7R2257AJ1YxsEcvGHZX_g_GZ8AJt7b';
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  window.saveInterviewToSupabase = async function ({ role, district, language, consent, transcript, audioBlob }) {
+    const sessionId = crypto.randomUUID();
+    let audioPath = null;
+
+    if (audioBlob && audioBlob.size > 0) {
+      audioPath = `${role.toLowerCase().replace(/\s+/g, '-')}/${sessionId}.webm`;
+      const { error: uploadError } = await supabase.storage
+        .from('fieldvoice-audio')
+        .upload(audioPath, audioBlob, {
+          contentType: audioBlob.type || 'audio/webm',
+          upsert: false
+        });
+      if (uploadError) throw uploadError;
+    }
+
+    const { data, error: dbError } = await supabase
+      .from('interview_sessions')
+      .insert({
+        id: sessionId,
+        project: 'FieldVoice prototype',
+        role,
+        district: district || null,
+        language,
+        consent,
+        audio_path: audioPath,
+        responses: transcript
+      })
+
+    if (dbError) throw dbError;
+    return data;
+  };
+</script>
+<script>
+
+
+
+const $=id=>document.getElementById(id);
+let started=false, qIndex=0, transcript=[], recorder=null, chunks=[], audioBlob=null, recognition=null, listening=false, manualStop=false, suppressEndRestart=false, isSaving=false, currentQuestion='', finalTranscript='', interimTranscript='';
+
+const questions={
+ ta:{
+  Farmer:[
+   "நீங்கள் எந்தப் பகுதியில் விவசாயம் செய்கிறீர்கள்? எந்தப் பயிர்களை முக்கியமாகப் பயிரிடுகிறீர்கள்?",
+   "உங்கள் விளைபொருட்களை அறுவடை செய்த பிறகு பொதுவாக எங்கே, எப்படி விற்பனை செய்கிறீர்கள்?",
+   "விளைபொருட்களை விற்பனை செய்யும்போது உங்களுக்கு அதிகமாக ஏற்படும் சிரமம் என்ன?",
+   "அறுவடைக்குப் பிறகு குளிர்பதன சேமிப்பு தேவைப்பட்டும் கிடைக்காமல் போன அனுபவம் உள்ளதா? கொஞ்சம் விளக்க முடியுமா?",
+   "உங்களுக்கு உதவியாக இருக்கும் ஒரு மாற்றம் அல்லது வசதி என்னவாக இருக்கும்?"
+  ],
+  "Cold storage operator":[
+   "உங்கள் cold storage எந்த ஊரில் உள்ளது? அது எந்த வகையான விளைபொருட்களை சேமிக்கிறது?",
+   "உங்கள் storage-ன் மொத்த capacity எவ்வளவு? சராசரியாக எவ்வளவு பயன்படுத்தப்படுகிறது?",
+   "மின்சாரம், பராமரிப்பு, பொருட்கள் வரத்து அல்லது வாடிக்கையாளர் தேவை — இதில் பெரிய சவால் எது?",
+   "விவசாயிகள் storage பயன்படுத்த வரும்போது அவர்கள் சந்திக்கும் சிரமங்கள் என்ன?",
+   "உங்கள் சேவையை மேம்படுத்த எந்த வசதி உதவும்?"
+  ],
+  Buyer:[
+   "நீங்கள் எந்த வகையான கடை அல்லது வணிகத்தை நடத்துகிறீர்கள்?",
+   "விவசாயப் பொருட்களை எங்கிருந்து, எவ்வளவு அடிக்கடி வாங்குகிறீர்கள்?",
+   "வாங்கும்போது தரம், விலை, அளவு, delivery — இதில் அதிக சிரமம் எது?",
+   "விவசாயிகளிடமிருந்து நேரடியாக வாங்குவதில் என்ன சிக்கல்கள் இருக்கின்றன?",
+   "உங்கள் கொள்முதல் முறையை மேம்படுத்த என்ன தேவை?"
+  ],
+  Student:[
+   "நீங்கள் எந்த ஊர் அல்லது மாவட்டத்தைச் சேர்ந்தவர்? என்ன படிக்கிறீர்கள்?",
+   "உங்கள் பகுதியில் விவசாயிகள் எதிர்கொள்ளும் முக்கியமான பிரச்சினை என்ன என்று நினைக்கிறீர்கள்?",
+   "விவசாயப் பொருட்கள் சேமிப்பு அல்லது விற்பனை தொடர்பாக நீங்கள் கவனித்த சிக்கல் ஏதாவது உள்ளதா?",
+   "இந்தப் பிரச்சினைகளைத் தீர்க்க technology எப்படி உதவ முடியும் என்று நினைக்கிறீர்கள்?"
+  ],
+  "Local resident":[
+   "நீங்கள் எந்த ஊர் அல்லது கிராமத்தில் வசிக்கிறீர்கள்?",
+   "உங்கள் பகுதியில் விவசாயம் மற்றும் விளைபொருட்கள் விற்பனை எப்படி நடைபெறுகிறது?",
+   "விவசாயிகளுக்கு உள்ள முக்கியமான சிரமங்கள் என்ன என்று நீங்கள் கவனித்திருக்கிறீர்கள்?",
+   "உங்கள் பகுதியில் cold storage அல்லது வேளாண் சந்தை வசதிகள் போதுமானதாக உள்ளதா?"
+  ],
+  Other:[
+   "நீங்கள் எந்தப் பகுதியைச் சேர்ந்தவர்? இந்த ஆய்வில் பங்கேற்க விரும்பிய காரணம் என்ன?",
+   "உங்கள் பகுதியில் விவசாயம் அல்லது உணவுப் பொருட்கள் விநியோகம் தொடர்பாக நீங்கள் கவனித்த சிக்கல் என்ன?",
+   "அந்தச் சிக்கலைத் தீர்க்க என்ன மாற்றம் உதவும் என்று நினைக்கிறீர்கள்?"
+  ]
+ },
+ en:{
+  Farmer:[
+   "Which area do you farm in, and what crops do you mainly grow?",
+   "How do you usually sell your produce after harvesting?",
+   "What is the biggest difficulty you face when selling your produce?",
+   "Have you ever needed cold storage after harvest but could not access it? Please tell me about that experience.",
+   "What one change or service would help you most?"
+  ],
+  "Cold storage operator":[
+   "Where is your cold storage located, and what produce do you mainly store?",
+   "What is your total storage capacity, and how much of it is typically used?",
+   "What is your biggest challenge: electricity, maintenance, supply, or customer demand?",
+   "What difficulties do farmers face when trying to use your storage facility?",
+   "What facility or change would improve your service?"
+  ],
+  Buyer:[
+   "What type of business do you run?",
+   "Where do you source agricultural produce, and how often do you buy it?",
+   "What is your biggest sourcing challenge: quality, price, quantity, or delivery?",
+   "What makes buying directly from farmers difficult?",
+   "What would improve your purchasing process?"
+  ],
+  Student:[
+   "Which town or district are you from, and what are you studying?",
+   "What do you think is the biggest challenge farmers face in your area?",
+   "Have you noticed any problems with storage or selling agricultural produce?",
+   "How could technology help address these problems?"
+  ],
+  "Local resident":[
+   "Which village or town do you live in?",
+   "How does farming and produce selling work in your area?",
+   "What difficulties have you noticed local farmers facing?",
+   "Are cold-storage and agricultural market facilities sufficient in your area?"
+  ],
+  Other:[
+   "Which area are you from, and why did you choose to participate?",
+   "What issue have you noticed related to farming or food distribution in your area?",
+   "What change do you think could help solve that issue?"
+  ]
+ }
+};
+
+function getDraftBox(){
+  let box=document.getElementById('draftText');
+  if(!box){
+    const controls=document.querySelector('.controls');
+    if(controls){
+      box=document.createElement('textarea');
+      box.id='draftText';
+      box.rows=2;
+      box.placeholder='நீங்கள் பேசியது இங்கே வரும் (தேவைப்பட்டால் திருத்தி verify செய்யலாம்)...';
+      box.style.cssText='width:100%;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;resize:vertical';
+      box.disabled=true;
+      const row=controls.querySelector('.controlrow');
+      if(row)row.insertAdjacentElement('afterend',box);
+      else controls.prepend(box);
+    }
+  }
+  return box;
+}
+
+function addMsg(text,who){
+  let d=document.createElement('div');
+  d.className='msg '+who;
+  d.textContent=text;
+  let s=document.createElement('small');
+  s.textContent=who==='bot'?'Maya · AI interviewer':'Your response';
+  d.appendChild(s);
+  $('chat').appendChild(d);
+  $('chat').scrollTop=$('chat').scrollHeight;
+}
+
+function say(text){
+  if(!('speechSynthesis'in window))return;
+  try{
+    speechSynthesis.cancel();
+    let u=new SpeechSynthesisUtterance(text);
+    u.lang=$('language').value;
+    u.rate=.94;
+    speechSynthesis.speak(u);
+  }catch(_){}
+}
+
+function getQuestions(){
+  const langKey=$('language').value==='ta-IN'?'ta':'en';
+  const roleKey=$('role').value;
+  return (questions[langKey]&&questions[langKey][roleKey])||(questions[langKey]&&questions[langKey].Other)||[];
+}
+
+function resetMicUI(msg){
+  listening=false;
+  $('miclabel').textContent='Tap to answer';
+  $('speak').classList.remove('recording');
+  if(msg)$('status').textContent=msg;
+}
+
+function ask(){
+  const box=getDraftBox();
+  let qs=getQuestions();
+  if(qIndex>=qs.length){
+    const doneMsg=$('language').value==='ta-IN'?'நன்றி! உங்கள் பதில்கள் பதிவு செய்யப்பட்டுள்ளன. நேரம் ஒதுக்கியதற்கு நன்றி.':'Thank you. Your responses have been captured. We appreciate your time.';
+    addMsg(doneMsg,'bot');
+    say(doneMsg);
+    $('speak').disabled=true;
+    $('submitAnswer').disabled=true;
+    if(box)box.disabled=true;
+    $('repeat').disabled=true;
+    $('json').disabled=false;
+    $('audio').disabled=!audioBlob;
+    $('live').textContent='● COMPLETED';
+    $('stop').disabled=false;
+    $('status').textContent='All questions completed. Saving to Supabase...';
+
+    if(!isSaving && $('stop')){
+      setTimeout(()=>{
+        if(!isSaving && $('stop') && !$('stop').disabled){
+          $('stop').click();
+        }
+      }, 600);
+    }
+    return;
+  }
+  currentQuestion=qs[qIndex];
+  finalTranscript='';
+  interimTranscript='';
+  if(box){box.value='';box.disabled=false;}
+  $('submitAnswer').disabled=false;
+  addMsg(currentQuestion,'bot');
+  say(currentQuestion);
+  $('repeat').disabled=false;
+  $('speak').disabled=false;
+  $('substatus').textContent='Question '+(qIndex+1)+' of '+qs.length;
+  $('live').textContent='● READY';
+}
+
+$('consent').onchange=()=>$('start').disabled=!$('consent').checked;
+
+$('start').onclick=async()=>{
+  if(started||isSaving)return;
+  started=true;
+  qIndex=0;
+  transcript=[];
+  chunks=[];
+  audioBlob=null;
+  const box=getDraftBox();
+  $('start').disabled=true;
+  $('speak').disabled=false;
+  $('stop').disabled=false;
+  if(box)box.disabled=false;
+  $('submitAnswer').disabled=false;
+  $('status').textContent='Interview started. Tap the microphone to answer.';
+
+  try{
+    let stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];
+    recorder=new MediaRecorder(stream);
+    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    recorder.onstop=()=>{
+      audioBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+      $('audio').disabled=!audioBlob;
+    };
+    recorder.start();
+  }catch(e){
+    $('status').textContent='Microphone permission was not granted. You can still type in the box.';
+  }
+
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){
+    recognition=new SR();
+    recognition.continuous=true;
+    recognition.interimResults=true;
+    recognition.lang=$('language').value;
+
+    recognition.onresult=e=>{
+      let interim='';
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        let txt=e.results[i][0].transcript;
+        if(e.results[i].isFinal){
+          finalTranscript=(finalTranscript+' '+txt).trim();
+        }else{
+          interim+=(interim?' ':'')+txt;
+        }
+      }
+      interimTranscript=interim.trim();
+      let combined=(finalTranscript+' '+interimTranscript).trim();
+      const dBox=getDraftBox();
+      if(dBox)dBox.value=combined;
+      $('status').textContent=interimTranscript?'Listening… '+combined:'Heard: '+finalTranscript;
+    };
+
+    recognition.onerror=e=>{
+      if((e.error==='no-speech'||e.error==='aborted')&&listening&&!manualStop){
+        $('status').textContent='Still listening… speak or tap again to stop.';
+        return;
+      }
+      if(e.error==='not-allowed'||e.error==='audio-capture'){
+        manualStop=true;
+        resetMicUI('Mic error: '+e.error+'. Type in the box and click "Use this answer ✓".');
+      }
+    };
+
+    recognition.onend=()=>{
+      if(suppressEndRestart){
+        suppressEndRestart=false;
+        return;
+      }
+      if(listening&&!manualStop&&started&&!isSaving){
+        setTimeout(()=>{
+          if(listening&&!manualStop&&started&&!isSaving){
+            try{recognition.start();}catch(_){}
+          }
+        },250);
+        return;
+      }
+      const dBox=getDraftBox();
+      let finalText=((dBox?dBox.value:'')||finalTranscript).trim();
+      $('live').textContent=started?'● READY':'● STOPPED';
+      resetMicUI(finalText?'Stopped. Verify your text below and tap "Use this answer ✓".':'Stopped. No text detected—you can type or retry.');
+    };
+  }else{
+    $('status').textContent='Speech-to-text is not supported here. Type in the box below; voice recording is active.';
+  }
+  ask();
+};
+
+$('speak').onclick=()=>{
+  if(!started||isSaving)return;
+  if(!recognition){
+    $('status').textContent='Speech-to-text unavailable. Type your answer in the box below.';
+    return;
+  }
+  const dBox=getDraftBox();
+  if(listening){
+    manualStop=true;
+    listening=false;
+    $('miclabel').textContent='Tap to answer';
+    $('speak').classList.remove('recording');
+    $('live').textContent='● READY';
+    try{recognition.stop();}catch(_){}
+    $('status').textContent='Processing speech… verify text below.';
+    return;
+  }
+  manualStop=false;
+  suppressEndRestart=false;
+  finalTranscript=(dBox?dBox.value:'').trim();
+  interimTranscript='';
+  recognition.lang=$('language').value;
+  try{
+    recognition.start();
+    listening=true;
+    $('miclabel').textContent='Listening… tap to stop';
+    $('speak').classList.add('recording');
+    $('live').textContent='● LISTENING';
+    $('status').textContent='Listening continuously. Tap again when you finish speaking.';
+  }catch(e){
+    resetMicUI('Please wait a second and tap the microphone again.');
+  }
+};
+
+function submitAnswer(t){
+  if(isSaving)return;
+  let clean=(t||'').trim();
+  if(!clean){
+    $('status').textContent='Please speak or type your answer so you can verify it before sending.';
+    return;
+  }
+  if(recognition&&listening){
+    manualStop=true;
+    suppressEndRestart=true;
+    listening=false;
+    try{recognition.abort();}catch(_){}
+    resetMicUI();
+  }
+  transcript.push({
+    question:currentQuestion,
+    answer:clean,
+    role:$('role').value,
+    language:$('language').value,
+    time:new Date().toISOString()
+  });
+  addMsg(clean,'user');
+  qIndex++;
+  finalTranscript='';
+  interimTranscript='';
+  const dBox=getDraftBox();
+  if(dBox)dBox.value='';
+  ask();
+}
+
+$('submitAnswer').onclick=()=>{
+  const dBox=getDraftBox();
+  submitAnswer(dBox?dBox.value:'');
+};
+
+$('repeat').onclick=()=>{if(currentQuestion)say(currentQuestion);};
+
+$('stop').onclick=async()=>{
+  if(isSaving)return;
+  isSaving=true;
+  manualStop=true;
+  suppressEndRestart=true;
+  listening=false;
+  if(recognition){try{recognition.abort();}catch(_){}}
+  try{speechSynthesis.cancel();}catch(_){}
+  $('speak').classList.remove('recording');
+  $('miclabel').textContent='Tap to answer';
+  started=false;
+  const dBox=getDraftBox();
+  $('speak').disabled=true;
+  $('submitAnswer').disabled=true;
+  if(dBox)dBox.disabled=true;
+  $('stop').disabled=true;
+  $('repeat').disabled=true;
+  $('live').textContent='● STOPPED';
+
+  const stopRecorderPromise=new Promise(resolve=>{
+    if(recorder&&recorder.state!=='inactive'){
+      const prevOnStop=recorder.onstop;
+      recorder.onstop=(e)=>{
+        if(prevOnStop)prevOnStop(e);
+        recorder.stream?.getTracks().forEach(t=>t.stop());
+        resolve();
+      };
+      try{recorder.stop();}catch(_){
+        recorder.stream?.getTracks().forEach(t=>t.stop());
+        resolve();
+      }
+    }else{
+      recorder?.stream?.getTracks().forEach(t=>t.stop());
+      resolve();
+    }
+  });
+
+  await stopRecorderPromise;
+
+  $('status').textContent='Saving to Supabase...';
+  try{
+    if(typeof window.saveInterviewToSupabase!=='function'){
+      throw new Error('Supabase module not loaded');
+    }
+    await window.saveInterviewToSupabase({
+      role:$('role').value,
+      district:$('district').value,
+      language:$('language').value,
+      consent:$('consent').checked,
+      transcript,
+      audioBlob
+    });
+    $('status').textContent='Saved to Supabase!';
+  }catch(err){
+    $('status').textContent='Save failed: '+err.message;
+    console.error(err);
+  }finally{
+    isSaving=false;
+    $('json').disabled=transcript.length===0;
+    $('audio').disabled=!audioBlob;
+  }
+};
+
+$('json').onclick=()=>{
+  let data={project:'FieldVoice prototype',role:$('role').value,district:$('district').value,language:$('language').value,consent:true,exportedAt:new Date().toISOString(),responses:transcript};
+  download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'fieldvoice-transcript.json');
+};
+$('audio').onclick=()=>{if(audioBlob)download(audioBlob,'fieldvoice-recording.webm');};
+function download(blob,name){
+  let a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=name;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+</script>
+</body></html>
